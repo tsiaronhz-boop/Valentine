@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine</title>
+
+<style>
+
+body{
+    background:pink;
+    text-align:center;
+    font-family:Arial;
+    margin-top:100px;
+    overflow:hidden;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#yes{
+    background:green;
+    color:white;
+    transition:0.3s;
+}
+
+#no{
+    background:red;
+    color:white;
+}
+
+#result p{
+    font-size:24px;
+    color:#d1006f;
+    margin-top:20px;
+}
+
+/* animation coeur */
+
+.heart{
+    position:fixed;
+    top:-10px;
+    color:red;
+    font-size:24px;
+    animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10px);}
+    100%{transform:translateY(100vh);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="question">
+
+<h1>Will you be my Valentine Safidy Malala? 💕</h1>
+
+<img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWRiaDMxY3Q0d281YjA5aTc3Nmx5bzJ1bXJic2tmZmJybzBoODQ5aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LTNTIw21Qy0ko8SS4Y/giphy.gif" width="250">
+
+<button id="yes" onclick="showLove()">Yes</button>
+<button id="no" onmouseover="move()">No</button>
+
+</div>
+
+
+<div id="result" style="display:none">
+
+<h1>Yay!!! I knew you would say yes ❤️</h1>
+
+<img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXIycHVnNjZjNGp6dnMwYTVxbDlscGFpeHQzMDhiaXpiNHlxanB6cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IzXiddo2twMmdmU8Lv/giphy.gif" width="300">
+
+<p>I'm the happiest person now  😍</p>
+
+</div>
+
+
+<script>
+
+let yesSize = 20;
+
+function showLove(){
+
+document.getElementById("question").style.display="none";
+document.getElementById("result").style.display="block";
+
+createHearts();
+
+}
+
+
+function move(){
+
+var btn = document.getElementById("no");
+
+btn.style.position="absolute";
+btn.style.top=Math.random()*500+"px";
+btn.style.left=Math.random()*500+"px";
+
+/* bouton yes grossit */
+
+yesSize += 10;
+document.getElementById("yes").style.fontSize = yesSize+"px";
+
+}
+
+
+/* pluie de coeurs */
+
+function createHearts(){
+
+setInterval(function(){
+
+var heart = document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},4000);
+
+},200);
+
+}
+
+</script>
+
+</body>
+</html>
